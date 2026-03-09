@@ -1,26 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { jwtDecode } from "jwt-decode";
 import '../components/navbar.css';
 
 function NavBar() {
   const username = localStorage.getItem('username');
   const [search, setSearch] = useState('');
-  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    // Check if user is admin
-    const token = localStorage.getItem('token');
-    if (token) {
-      try {
-        const decoded = jwtDecode(token);
-        setIsAdmin(decoded.isAdmin || false);
-      } catch (e) {
-        setIsAdmin(false);
-      }
-    }
-  }, []);
 
   const handleSearch = (e) => {
     e.preventDefault(); 
@@ -68,17 +53,10 @@ function NavBar() {
             </Link>
           </li>
           <li className="nav-item">
-            <Link className="nav-link nav-link-professional" to="/watchlist">
+            <span className="nav-link nav-link-professional" style={{ opacity: 0.5, cursor: 'default' }}>
                Watchlist
-            </Link>
+            </span>
           </li>
-          {isAdmin && (
-            <li className="nav-item">
-              <Link className="nav-link nav-link-professional" to="/admin/requests">
-                 Requests
-              </Link>
-            </li>
-          )}
         </ul>
 
       

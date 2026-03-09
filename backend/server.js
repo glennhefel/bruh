@@ -5,9 +5,7 @@ import dotenv from 'dotenv';
 
 import usersRouter from './routes/users.js';
 import mediaRouter from './routes/media.js';
-import ratingRoutes from './routes/ratings.js';
 import authRoutes from "./routes/auth.js";
-import discussionsRouter from './routes/discussions.js';
 
 
 dotenv.config();
@@ -29,9 +27,7 @@ connection.once('open', () => {
 
 app.use('/users', usersRouter);
 app.use('/media', mediaRouter);
-app.use('/ratings', ratingRoutes);
 app.use("/auth", authRoutes);
-app.use('/media', discussionsRouter);
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });

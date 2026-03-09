@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { jwtDecode } from "jwt-decode";
+import React, { useState } from 'react';
 import NavBar from './navbar';
 import './addmedia.css';
 
@@ -15,20 +14,6 @@ function AddMediaForm() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    // Check if user is admin
-    const token = localStorage.getItem('token');
-    if (token) {
-      try {
-        const decoded = jwtDecode(token);
-        setIsAdmin(decoded.isAdmin || false);
-      } catch (e) {
-        setIsAdmin(false);
-      }
-    }
-  }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -46,11 +31,7 @@ function AddMediaForm() {
     }
     
     try {
-      const endpoint = isAdmin 
-        ? 'http://localhost:5000/media/add' 
-        : 'http://localhost:5000/media/request';
-      
-      const res = await fetch(endpoint, {
+      const res = await fetch('http://localhost:5000/media/add', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -59,14 +40,9 @@ function AddMediaForm() {
         body: JSON.stringify(form),
       });
       
-      if (!res.ok) throw new Error('Failed to submit request');
-      
-      // Different success messages based on admin status
-      if (isAdmin) {
-        alert(' Media added successfully!');
-      } else {
-        alert('Media request submitted! An admin will review it shortly.');
-      }
+      if (!res.ok) throw new Error('Failed to add media');
+
+      alert('Media added successfully!');
       
       // Reset form
       setForm({
@@ -94,21 +70,8 @@ function AddMediaForm() {
             
             {/* Header Section */}
             <div className="add-media-header">
-              <div className="header-icon">🎬</div>
-              <h1 className="header-title">
-                {isAdmin ? 'Add New Media' : 'Request New Media'}
-              </h1>
-              <p className="header-subtitle">
-                {isAdmin 
-                  ? 'Add content directly to the database' 
-                  : 'Submit a request for admin approval'}
-              </p>
-              {!isAdmin && (
-                <div className="info-banner">
-                  <span className="info-icon">ℹ️</span>
-                  Your request will be reviewed by an admin before being added to the site.
-                </div>
-              )}
+              <h1 className="header-title">Add New Media</h1>
+              <p className="header-subtitle">Add content directly to the database</p>
             </div>
 
             {/* Form Section */}
@@ -118,7 +81,6 @@ function AddMediaForm() {
                 {/* Title Input */}
                 <div className="form-group">
                   <label className="form-label">
-                    <span className="label-icon">📝</span>
                     Title *
                   </label>
                   <input 
@@ -135,7 +97,6 @@ function AddMediaForm() {
                 {/* Release Date Input */}
                 <div className="form-group">
                   <label className="form-label">
-                    <span className="label-icon">📅</span>
                     Release Date *
                   </label>
                   <input 
@@ -152,7 +113,6 @@ function AddMediaForm() {
                 {/* Media Type Select */}
                 <div className="form-group">
                   <label className="form-label">
-                    <span className="label-icon">🎭</span>
                     Media Type *
                   </label>
                   <select 
@@ -164,16 +124,15 @@ function AddMediaForm() {
                     disabled={loading}
                   >
                     <option value="">Select media type</option>
-                    <option value="Anime"> Anime</option>
-                    <option value="Movies"> Movies</option>
-                    <option value="TV_series"> TV Series</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Movies">Movies</option>
+                    <option value="TV_series">TV Series</option>
                   </select>
                 </div>
 
                 {/* Genre Select */}
                 <div className="form-group">
                   <label className="form-label">
-                    <span className="label-icon">🎪</span>
                     Genre *
                   </label>
                   <select 
@@ -185,27 +144,26 @@ function AddMediaForm() {
                     disabled={loading}
                   >
                     <option value="">Select genre</option>
-                    <option value="Action"> Action</option>
-                    <option value="Psychological"> Psychological</option>
-                    <option value="Comedy"> Comedy</option>
-                    <option value="Romance"> Romance</option>
-                    <option value="Sci-Fi"> Sci-Fi</option>
-                    <option value="Cyberpunk"> Cyberpunk</option>
-                    <option value="Drama"> Drama</option>
-                    <option value="Fantasy"> Fantasy</option>
-                    <option value="Adventure"> Adventure</option>
-                    <option value="Mystery"> Mystery</option>
-                    <option value="Horror"> Horror</option>
-                    <option value="Thriller"> Thriller</option>
-                    <option value="Slice of Life"> Slice of Life</option>
-                    <option value="Supernatural"> Supernatural</option>
+                    <option value="Action">Action</option>
+                    <option value="Psychological">Psychological</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Cyberpunk">Cyberpunk</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Slice of Life">Slice of Life</option>
+                    <option value="Supernatural">Supernatural</option>
                   </select>
                 </div>
 
                 {/* Director Input */}
                 <div className="form-group">
                   <label className="form-label">
-                    <span className="label-icon">🎬</span>
                     Director *
                   </label>
                   <input 
@@ -222,7 +180,6 @@ function AddMediaForm() {
                 {/* Poster URL Input */}
                 <div className="form-group">
                   <label className="form-label">
-                    <span className="label-icon">🖼️</span>
                     Poster URL
                   </label>
                   <input 
@@ -240,7 +197,6 @@ function AddMediaForm() {
               {/* Description Textarea */}
               <div className="form-group-full">
                 <label className="form-label">
-                  <span className="label-icon">📄</span>
                   Description
                 </label>
                 <textarea 
@@ -264,12 +220,12 @@ function AddMediaForm() {
                   {loading ? (
                     <>
                       <span className="spinner"></span>
-                      {isAdmin ? 'Adding...' : 'Submitting...'}
+                      Adding...
                     </>
                   ) : (
                     <>
                       <span className="btn-icon"></span>
-                      {isAdmin ? 'Add Media' : 'Submit Request'}
+                      Add Media
                     </>
                   )}
                 </button>

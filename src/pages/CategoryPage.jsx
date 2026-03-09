@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import './HomePage.css';
 import NavBar from './navbar';
+import { getSeededRating } from '../utils/seededRating';
 
 const FALLBACK_POSTER = '/logo192.png';
 const CATEGORY_MAP = {
@@ -9,14 +10,6 @@ const CATEGORY_MAP = {
   movies: { title: 'Movies', mediaType: 'Movies' },
   'tv-series': { title: 'TV Series', mediaType: 'TV_series' },
 };
-
-function getRating(value) {
-  return typeof value === 'number' ? value.toFixed(1) : 'N/A';
-}
-
-function sortByRating(items) {
-  return [...items].sort((a, b) => (b.average_rating || 0) - (a.average_rating || 0));
-}
 
 export default function CategoryPage() {
   const { categoryKey } = useParams();
@@ -42,7 +35,7 @@ export default function CategoryPage() {
 
   const items = useMemo(() => {
     if (!category) return [];
-    return sortByRating(media.filter((item) => item.media === category.mediaType));
+    return media.filter((item) => item.media === category.mediaType);
   }, [category, media]);
 
   return (
@@ -108,7 +101,7 @@ export default function CategoryPage() {
                       <div className="catalog-card-body">
                         <h3 className="catalog-card-title">{item.title}</h3>
                         <p className="catalog-card-rating">
-                          {getRating(item.average_rating)}
+                          {getSeededRating(item._id)}
                           <span className="catalog-star">★</span>
                         </p>
                         <Link to={`/media/${item._id}`} className="catalog-detail-btn">

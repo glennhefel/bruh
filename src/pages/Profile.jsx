@@ -215,15 +215,6 @@ export default function Profile() {
             <div className="profile-navigation mb-4">
               <h5 className="mb-3">Your Activity</h5>
               <div className="d-flex flex-wrap gap-3">
-                <Link to="/watchlist" className="btn btn-outline-success btn-sm">
-                  📺 View Watchlist
-                </Link>
-                <Link to="/profile/reviews" className="btn btn-outline-primary btn-sm">
-                  ⭐ My Reviews
-                </Link>
-                <Link to="/profile/discussions" className="btn btn-outline-info btn-sm">
-                  💬 Discussion History
-                </Link>
               </div>
             </div>
           </div>

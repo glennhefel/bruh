@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HomePage.css';
 import NavBar from './navbar';
+import { getSeededRating } from '../utils/seededRating';
 
 const FALLBACK_POSTER = '/logo192.png';
 const CATEGORY_SECTIONS = [
@@ -9,14 +10,6 @@ const CATEGORY_SECTIONS = [
   { slug: 'movies', title: 'Movies', mediaType: 'Movies' },
   { slug: 'tv-series', title: 'TV Series', mediaType: 'TV_series' },
 ];
-
-function getRating(value) {
-  return typeof value === 'number' ? value.toFixed(1) : 'N/A';
-}
-
-function sortByRating(items) {
-  return [...items].sort((a, b) => (b.average_rating || 0) - (a.average_rating || 0));
-}
 
 function HomePage() {
   const [media, setMedia] = useState([]);
@@ -42,7 +35,7 @@ function HomePage() {
     () => CATEGORY_SECTIONS
       .map((section) => ({
         ...section,
-        items: sortByRating(media.filter((item) => item.media === section.mediaType)).slice(0, 5),
+        items: media.filter((item) => item.media === section.mediaType).slice(0, 5),
       }))
       .filter((section) => section.items.length > 0),
     [media]
@@ -91,7 +84,7 @@ function HomePage() {
                       <div className="catalog-card-body">
                         <h3 className="catalog-card-title">{item.title}</h3>
                         <p className="catalog-card-rating">
-                          {getRating(item.average_rating)}
+                          {getSeededRating(item._id)}
                           <span className="catalog-star">★</span>
                         </p>
                         <Link to={`/media/${item._id}`} className="catalog-detail-btn">

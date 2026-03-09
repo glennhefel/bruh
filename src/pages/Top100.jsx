@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import './Profile.css'; 
+import './Profile.css';
 import NavBar from './navbar';
+import { getSeededRating } from '../utils/seededRating';
 
 function Top100Page() {
  
@@ -15,9 +16,9 @@ function Top100Page() {
         return res.json();
       })
       .then((data) => {
-        // Sort by average_rating descending and take top 100
+        // Sort by seeded rating descending and take top 100
         const sorted = data
-          .sort((a, b) => (b.average_rating || 0) - (a.average_rating || 0))
+          .sort((a, b) => parseFloat(getSeededRating(b._id)) - parseFloat(getSeededRating(a._id)))
           .slice(0, 100);
         setMedia(sorted);
         setLoading(false);
@@ -78,7 +79,7 @@ function Top100Page() {
                   </div>
                   
                   <div className="item-rating">
-                    ★ {item.average_rating?.toFixed(1) || 'N/A'} ({item.total_votes || 0})
+                    ★ {getSeededRating(item._id)}
                   </div>
                   
                   <div className="item-actions">
